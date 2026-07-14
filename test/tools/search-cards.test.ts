@@ -1,16 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { server } from '../mocks/server.js';
-import { connectToolServer } from '../helpers/connect-tool.js';
+import { connectToolServer, textOf } from '../helpers/connect-tool.js';
 import { registerSearchCardsTool } from '../../src/tools/search-cards.js';
 import { TrelloClient } from '../../src/trello-client.js';
-
-function textOf(result: unknown): string {
-  // SDK's `callTool()` return type is a union; the test transport always returns
-  // the modern CallToolResult shape at runtime. Cast to access content.
-  const content = (result as { content: { type: string; text: string }[] }).content;
-  return content[0].text;
-}
 
 const CARD = {
   id: 'c1',

@@ -1,14 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { server } from '../mocks/server.js';
-import { connectToolServer } from '../helpers/connect-tool.js';
+import { connectToolServer, textOf } from '../helpers/connect-tool.js';
 import { registerListBoardsTool } from '../../src/tools/list-boards.js';
 import { TrelloClient } from '../../src/trello-client.js';
-
-function textOf(result: unknown): string {
-  const content = (result as { content: { type: string; text: string }[] }).content;
-  return content[0].text;
-}
 
 describe('list_boards tool', () => {
   it('returns boards with id, name, url', async () => {

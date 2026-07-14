@@ -16,7 +16,7 @@ export function registerListBoardsTool(server: McpServer, trelloClient: TrelloCl
         const boards = await trelloClient.get<TrelloBoard[]>('/members/me/boards', {
           fields: 'id,name,url',
         });
-        return trelloClient.allowedBoardIds
+        return trelloClient.allowedBoardIds?.length
           ? boards.filter((board) => trelloClient.allowedBoardIds!.includes(board.id))
           : boards;
       }),

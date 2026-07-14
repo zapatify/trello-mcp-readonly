@@ -1,16 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { server } from '../mocks/server.js';
-import { connectToolServer } from '../helpers/connect-tool.js';
+import { connectToolServer, textOf } from '../helpers/connect-tool.js';
 import { registerGetBoardTool } from '../../src/tools/get-board.js';
 import { TrelloClient } from '../../src/trello-client.js';
-
-function textOf(result: unknown): string {
-  // SDK's `callTool()` return type is a union; the test transport always returns
-  // the modern CallToolResult shape at runtime. Cast to access content.
-  const content = (result as { content: { type: string; text: string }[] }).content;
-  return content[0].text;
-}
 
 describe('get_board tool', () => {
   it('returns board detail with its open lists embedded', async () => {

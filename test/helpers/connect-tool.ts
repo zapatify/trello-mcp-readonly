@@ -17,3 +17,9 @@ export async function connectToolServer(
 
   return client;
 }
+
+export function textOf(result: unknown): string {
+  // SDK's `callTool()` return type is a union; the test transport always returns
+  // the modern CallToolResult shape at runtime. Cast to access content.
+  return (result as { content: { type: string; text: string }[] }).content[0].text;
+}
