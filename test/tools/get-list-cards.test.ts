@@ -24,7 +24,11 @@ const CARD = {
 describe('get_list_cards tool', () => {
   it('returns cards in the list', async () => {
     server.use(
-      http.get('https://api.trello.com/1/lists/l1/cards', () => HttpResponse.json([CARD])),
+      http.get('https://api.trello.com/1/lists/l1/cards', ({ request }) => {
+        const url = new URL(request.url);
+        expect(url.searchParams.get('fields')).toBe('id,name,desc,url,labels,due');
+        return HttpResponse.json([CARD]);
+      }),
     );
 
     const trelloClient = new TrelloClient({ apiKey: 'k', token: 't' });
