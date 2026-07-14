@@ -58,9 +58,17 @@ Add to your MCP server config:
 
 ## Getting your API key and token
 
-1. Visit [trello.com/app-key](https://trello.com/app-key) while logged in to
-   Trello. Copy the **Key** shown there — that's `TRELLO_API_KEY`.
-2. Generate a token by visiting (replace `YOUR_API_KEY`):
+Trello ties API keys to a Power-Up, even for personal REST API use — visiting
+`trello.com/app-key` alone no longer hands you a key.
+
+1. Go to the [Power-Up Admin Portal](https://trello.com/power-ups/admin) while
+   logged in to Trello, and create a new Power-Up (any name — you're not
+   building or publishing anything, this just registers a key holder).
+2. Open that Power-Up's **API Key** tab and click **Generate a new API Key**.
+   That's `TRELLO_API_KEY`.
+3. On the same page, click the **Token** link next to your new API key to
+   generate a token, or build the authorize URL yourself (replace
+   `YOUR_API_KEY`):
 
    ```
    https://trello.com/1/authorize?expiration=never&scope=read&response_type=token&key=YOUR_API_KEY
@@ -68,7 +76,7 @@ Add to your MCP server config:
 
    Approve access. The token shown is `TRELLO_TOKEN`. Note that `scope=read`
    is requested explicitly — this server only ever needs read access.
-3. Export both as environment variables wherever your MCP client inherits
+4. Export both as environment variables wherever your MCP client inherits
    its environment from (e.g. `~/.zshrc`), or set them in your client's MCP
    server config directly.
 
