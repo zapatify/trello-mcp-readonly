@@ -34,7 +34,7 @@ This one can't write to Trello even if you wanted it to.
 ### Claude Code
 
 ```bash
-claude mcp add trello-readonly -- npx github:zapatify/trello-mcp-readonly
+claude mcp add trello-readonly -e TRELLO_API_KEY=your-key -e TRELLO_TOKEN=your-token -- npx github:zapatify/trello-mcp-readonly
 ```
 
 ### Claude Desktop / Cursor
